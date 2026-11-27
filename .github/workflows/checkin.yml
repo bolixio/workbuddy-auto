@@ -46,7 +46,8 @@ jobs:
           WB_TOKEN: ${{ secrets.WB_TOKEN }}
           WB_DOMAIN: www.codebuddy.cn
           # 推送：微信 Server 酱，PUSH_LEVEL=action 只在领到/出错时推，每天 1-2 条
-          NOTIFY_CHANNEL: serverchan
+          NOTIFY_CHANNEL: qywx
+          QYWX_TOKEN: ${{ secrets.QYWX_TOKEN }}
           SERVERCHAN_KEY: ${{ secrets.SERVERCHAN_KEY }}
           # 推送级别：action = 只在领取成功 / 出错时推（默认，每天最多 1 条）
           #           all    = 每次巡检都推（含「今日已签到」这类无动作结果，每天 5 条）
