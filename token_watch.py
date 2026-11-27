@@ -136,7 +136,30 @@ def _send_bark(title, content):
     return "failed: code=%s msg=%s" % (body.get("code"), body.get("message"))
 
 
-CHANNELS = {"serverchan": _send_serverchan, "bark": _send_bark}
+
+def _send_qywx(title, content):
+    """企业微信群机器人。无额度限制，比 Server 酱适合每日多次巡检。"""
+    key = os.environ.get("QYWX_TOKEN", "").strip() or os.environ.get("WECHAT_WEBHOOK", "").strip()
+    if not key:
+        return "skipped: 未配置 QYWX_TOKEN（企业微信群机器人 webhook 的 key）"
+    key = key.split("key=")[-1].strip()
+    if key.startswith("eyJ"):
+        return ("skipped: QYWX_TOKEN 疑似被填成了 accessToken（JWT）—— "
+                "这里应填企业微信群机器人 webhook 里 key= 后面的那串 UUID")
+    req = urllib.request.Request(
+        "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=" + key,
+        data=json.dumps({"msgtype": "text",
+                         "text": {"content": "%s\n%s" % (title, content)}}).encode("utf-8"),
+        headers={"Content-Type": "application/json; charset=utf-8"},
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        body = json.loads(resp.read().decode("utf-8", "ignore"))
+    if body.get("errcode") == 0:
+        return "ok: errcode=0"
+    return "failed: errcode=%s msg=%s" % (body.get("errcode"), body.get("errmsg"))
+
+CHANNELS = {"serverchan": _send_serverchan, "bark": _send_bark, "qywx": _send_qywx}
 NOTIFY_CHANNEL = os.environ.get("NOTIFY_CHANNEL", "serverchan").strip().lower()
 
 
