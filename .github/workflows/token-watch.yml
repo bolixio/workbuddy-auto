@@ -46,7 +46,8 @@ jobs:
           # 也还有一周的处置窗口。
           TOKEN_WARN_DAYS: '7'
           # 推送渠道与密钥沿用 checkin.yml（微信 Server 酱）
-          NOTIFY_CHANNEL: serverchan
+          NOTIFY_CHANNEL: qywx
+          QYWX_TOKEN: ${{ secrets.QYWX_TOKEN }}
           SERVERCHAN_KEY: ${{ secrets.SERVERCHAN_KEY }}
           # action = 只在 expired / soon 时推（正常周一完全静默，不打扰）
           PUSH_LEVEL: action
