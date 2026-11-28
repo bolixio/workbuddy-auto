@@ -43,6 +43,7 @@ jobs:
           WB_DOMAIN: www.codebuddy.cn
           NOTIFY_CHANNEL: qywx
           QYWX_TOKEN: ${{ secrets.QYWX_TOKEN }}
+          WB_LABEL: Orange Moon
           SERVERCHAN_KEY: ${{ secrets.SERVERCHAN_KEY }}
           # 推送级别：action = 只在出错时推（默认）；成功每天一次不值得推
           PUSH_LEVEL: action
