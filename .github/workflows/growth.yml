@@ -41,6 +41,7 @@ jobs:
           WB_DOMAIN: www.codebuddy.cn
           NOTIFY_CHANNEL: qywx
           QYWX_TOKEN: ${{ secrets.QYWX_TOKEN }}
+          WB_LABEL: Orange Moon
           SERVERCHAN_KEY: ${{ secrets.SERVERCHAN_KEY }}
           PUSH_LEVEL: action
           FORCE_NOTIFY: ${{ github.event.inputs.force_notify }}
