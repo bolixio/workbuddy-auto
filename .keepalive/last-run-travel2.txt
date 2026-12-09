@@ -1,1 +1,1 @@
-2026-12-09 04:53:46 +0800 travel event=schedule action=skip_daily_limit
+2026-12-10 02:20:43 +0800 travel event=schedule action=skip_traveling
