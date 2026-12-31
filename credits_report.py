@@ -648,12 +648,24 @@ def main():
     ap.add_argument("--bark", action="store_true", help="推送 Bark（默认仅打印）")
     ap.add_argument("--qywx", action="store_true", help="推送企业微信群机器人（读 QYWX_TOKEN）")
     ap.add_argument("--cn-tokens", help="国内版：直接传 JSON（账号名 -> {access_token, refresh_token}），或读环境变量 WB_TOKENS")
+    ap.add_argument("--cn-tokens-from-env", action="store_true", help="国内版：从 WB_TOKEN / WB_TOKEN_2 环境变量构造账号（GitHub Actions 用）")
     ap.add_argument("--wx", action="store_true",
                     help="推送 WxPusher 微信（读取 WXPUSHER_APP_TOKEN / WXPUSHER_UID）")
     ap.add_argument("--wx-title", default=None)
     args = ap.parse_args()
 
-    if getattr(args, "cn_tokens", None) is not None:
+    if getattr(args, "cn_tokens_from_env", False):
+        store = {}
+        t1 = os.environ.get("WB_TOKEN", "").strip()
+        t2 = os.environ.get("WB_TOKEN_2", "").strip()
+        if t1:
+            store["Orange Moon"] = {"access_token": t1}
+        if t2:
+            store["Aethon"] = {"access_token": t2}
+        body, warns = report_cn_env(store, args.days)
+        title = args.bark_title or "💰 国内积分播报"
+        num = ""
+    elif getattr(args, "cn_tokens", None) is not None:
         raw = args.cn_tokens
         if raw.strip() in ("", "env"):
             raw = os.environ.get("WB_TOKENS", "")
