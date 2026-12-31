@@ -1,0 +1,40 @@
+name: WorkBuddy Credits Report (CN)
+
+on:
+  schedule:
+    # 每天 10:00 北京时间（UTC 02:00）
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: workbuddy-credits-report
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TZ: Asia/Shanghai
+      QYWX_TOKEN: ${{ secrets.QYWX_TOKEN }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Run credits report (CN, both accounts)
+        env:
+          WB_TOKEN: ${{ secrets.WB_TOKEN }}
+          WB_TOKEN_2: ${{ secrets.WB_TOKEN_2 }}
+        run: |
+          python3 -c "
+import json, os
+store = {'Orange Moon': {'access_token': os.environ['WB_TOKEN']}}
+if os.environ.get('WB_TOKEN_2'):
+    store['Aethon'] = {'access_token': os.environ['WB_TOKEN_2']}
+open(os.environ['HOME']+'/wb_tokens.json','w').write(json.dumps(store, ensure_ascii=False))
+"
+          WB_TOKENS="$(cat $HOME/wb_tokens.json)" python3 credits_report.py --cn-tokens env --days 7 --qywx
